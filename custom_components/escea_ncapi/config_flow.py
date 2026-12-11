@@ -1,0 +1,73 @@
+"""Config flow for the Escea Fireplace (NCAPI) integration."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from aioescea import async_probe
+import voluptuous as vol
+
+from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from homeassistant.const import CONF_HOST
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
+
+from .const import DOMAIN
+
+SCHEMA = vol.Schema({vol.Required(CONF_HOST): str})
+
+
+class EsceaConfigFlow(ConfigFlow, domain=DOMAIN):
+    """Add a Generation 3 Escea fire by its IP address."""
+
+    VERSION = 1
+
+    async def _probe(self, host: str) -> str | None:
+        """Return the fire's serial number, or None if it doesn't answer."""
+        status = await async_probe(async_get_clientsession(self.hass), host)
+        return status.serial if status else None
+
+    async def async_step_user(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Ask for the fire's IP address."""
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            host = user_input[CONF_HOST].strip()
+            if (serial := await self._probe(host)) is None:
+                errors["base"] = "cannot_connect"
+            else:
+                await self.async_set_unique_id(serial or host)
+                self._abort_if_unique_id_configured(updates={CONF_HOST: host})
+                return self.async_create_entry(
+                    title=f"Escea fireplace {serial}".strip(),
+                    data={CONF_HOST: host},
+                )
+        return self.async_show_form(
+            step_id="user",
+            data_schema=self.add_suggested_values_to_schema(SCHEMA, user_input),
+            errors=errors,
+        )
+
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Change the fire's IP address."""
+        entry = self._get_reconfigure_entry()
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            host = user_input[CONF_HOST].strip()
+            if (serial := await self._probe(host)) is None:
+                errors["base"] = "cannot_connect"
+            else:
+                await self.async_set_unique_id(serial or host)
+                self._abort_if_unique_id_mismatch(reason="wrong_fire")
+                return self.async_update_reload_and_abort(
+                    entry, data_updates={CONF_HOST: host}
+                )
+        return self.async_show_form(
+            step_id="reconfigure",
+            data_schema=self.add_suggested_values_to_schema(
+                SCHEMA, user_input or entry.data
+            ),
+            errors=errors,
+        )

@@ -1,0 +1,67 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add an Escea fireplace",
+        "description": "Turn on **Escea NCAPI Settings** under Fire Settings in the Escea Smartheat app (fire firmware 1.5.9 or later), and reserve the fire's IP address in your router.",
+        "data": { "host": "IP address" },
+        "data_description": { "host": "The fire's IP address, shown on the Wi-Fi settings page of the Smartheat app." }
+      },
+      "reconfigure": {
+        "title": "Change the fire's IP address",
+        "data": { "host": "IP address" }
+      }
+    },
+    "error": {
+      "cannot_connect": "The fire didn't answer. Check the IP address, and that NCAPI is turned on in the Smartheat app."
+    },
+    "abort": {
+      "already_configured": "This fire is already set up. Its IP address has been updated.",
+      "reconfigure_successful": "The IP address has been changed.",
+      "wrong_fire": "A different fire answered at that address."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "remote_present": { "name": "Remote" },
+      "errors": { "name": "Errors" }
+    },
+    "climate": {
+      "fireplace": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "none": "Normal",
+              "fan_boost": "Fan boost",
+              "flame_effect": "Flame effect"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "fire_state": {
+        "name": "State",
+        "state": {
+          "off": "Off",
+          "starting": "Starting",
+          "retrying": "Retrying ignition",
+          "igniting": "Igniting",
+          "heating": "Heating",
+          "burn_off": "Burn-off",
+          "cool_down": "Cooling down",
+          "gas_adjust": "Gas adjustment",
+          "pilot_only": "Pilot only",
+          "shutting_down": "Shutting down",
+          "error": "Error",
+          "unknown": "Unknown"
+        }
+      },
+      "room_temperature": { "name": "Room temperature" }
+    }
+  },
+  "exceptions": {
+    "command_failed": { "message": "The fire didn't accept the command: {error}" },
+    "remote_missing": { "message": "The fire can't start: it hasn't heard from its remote recently. Check the remote's batteries and that it's near the fire." }
+  }
+}
