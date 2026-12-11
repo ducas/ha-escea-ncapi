@@ -4,16 +4,23 @@
       "user": {
         "title": "Add an Escea fireplace",
         "description": "Turn on **Escea NCAPI Settings** under Fire Settings in the Escea Smartheat app (fire firmware 1.5.9 or later), and reserve the fire's IP address in your router.",
-        "data": { "host": "IP address" },
-        "data_description": { "host": "The fire's IP address, shown on the Wi-Fi settings page of the Smartheat app." }
+        "data": {
+          "host": "IP address"
+        },
+        "data_description": {
+          "host": "The fire's IP address, shown on the Wi-Fi settings page of the Smartheat app."
+        }
       },
       "reconfigure": {
         "title": "Change the fire's IP address",
-        "data": { "host": "IP address" }
+        "data": {
+          "host": "IP address"
+        }
       }
     },
     "error": {
-      "cannot_connect": "The fire didn't answer. Check the IP address, and that NCAPI is turned on in the Smartheat app."
+      "cannot_connect": "Home Assistant couldn't reach the fire: {error}. Check the IP address, that NCAPI is turned on in the Smartheat app, and that Home Assistant's network can reach the fire on port 80.",
+      "invalid_response": "The fire answered, but not in the way expected: {error}. Please report this with the output of `curl -i http://<fire IP>/`."
     },
     "abort": {
       "already_configured": "This fire is already set up. Its IP address has been updated.",
@@ -23,8 +30,12 @@
   },
   "entity": {
     "binary_sensor": {
-      "remote_present": { "name": "Remote" },
-      "errors": { "name": "Errors" }
+      "remote_present": {
+        "name": "Remote"
+      },
+      "errors": {
+        "name": "Errors"
+      }
     },
     "climate": {
       "fireplace": {
@@ -57,11 +68,17 @@
           "unknown": "Unknown"
         }
       },
-      "room_temperature": { "name": "Room temperature" }
+      "room_temperature": {
+        "name": "Room temperature"
+      }
     }
   },
   "exceptions": {
-    "command_failed": { "message": "The fire didn't accept the command: {error}" },
-    "remote_missing": { "message": "The fire can't start: it hasn't heard from its remote recently. Check the remote's batteries and that it's near the fire." }
+    "command_failed": {
+      "message": "The fire didn't accept the command: {error}"
+    },
+    "remote_missing": {
+      "message": "The fire can't start: it hasn't heard from its remote recently. Check the remote's batteries and that it's near the fire."
+    }
   }
 }

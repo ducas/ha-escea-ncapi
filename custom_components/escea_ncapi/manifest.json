@@ -9,5 +9,5 @@
   "issue_tracker": "https://github.com/ducas/ha-escea-ncapi/issues",
   "loggers": ["aioescea"],
   "requirements": ["aioescea==0.1.6"],
-  "version": "0.1.0"
+  "version": "0.1.1"
 }

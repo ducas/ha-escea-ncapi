@@ -55,12 +55,12 @@ def mock_client(status: NcapiStatus) -> Generator[MagicMock]:
 
 @pytest.fixture
 def mock_probe(status: NcapiStatus) -> Generator[AsyncMock]:
-    """Replace the probe used by the config flow."""
+    """Replace the status read used by the config flow."""
     with patch(
-        "custom_components.escea_ncapi.config_flow.async_probe",
-        AsyncMock(return_value=status),
-    ) as probe:
-        yield probe
+        "custom_components.escea_ncapi.config_flow.EsceaNcapiClient", autospec=True
+    ) as cls:
+        cls.return_value.async_get_status = AsyncMock(return_value=status)
+        yield cls.return_value.async_get_status
 
 
 @pytest.fixture
