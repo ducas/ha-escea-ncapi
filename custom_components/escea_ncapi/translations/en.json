@@ -20,7 +20,7 @@
     },
     "error": {
       "cannot_connect": "Home Assistant couldn't reach the fire: {error}. Check the IP address, that NCAPI is turned on in the Smartheat app, and that Home Assistant's network can reach the fire on port 80.",
-      "invalid_response": "The fire answered, but not in the way expected: {error}. Please report this with the output of `curl -i http://<fire IP>/`."
+      "invalid_response": "The fire answered, but not in the way expected: {error}. Please report this with the output of curl -i run against the fire's IP address."
     },
     "abort": {
       "already_configured": "This fire is already set up. Its IP address has been updated.",
